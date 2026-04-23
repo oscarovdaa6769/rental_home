@@ -7,11 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Payment extends Model
 {
     protected $fillable = [
-        'id',
         'lease_id',
+        'amount',
         'payment_date',
         'payment_method',
-        'amount',
         'status',
     ];
 

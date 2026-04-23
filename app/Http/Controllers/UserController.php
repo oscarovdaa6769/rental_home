@@ -1,24 +1,21 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\User;
-use Illuminate\Http\Request;
 
-use function Laravel\Prompts\form;
-
-class UserController extends Controller
+class UserController
 {
     public function index()
-{
-   $users = User::all(); 
-    dd($users);
+    {
+        $users = \App\Models\User::all();
+        return view('admin.users', compact('users'));
+    }
 
-    $request->validate([
-        'name' => 'required',
-        'email' => 'required|email',
-        'message' => 'required'
-    ]);
-    return view('user', compact('users'));
-    
-}
+    public function makeAdmin($id)
+    {
+        $user = \App\Models\User::findOrFail($id);
+        $user->role = 'admin';
+        $user->save();
+
+        return redirect()->route('admin.dashboard')->with('success', 'User promoted to admin successfully.');
+    }
 }

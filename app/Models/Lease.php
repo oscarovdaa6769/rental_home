@@ -3,30 +3,25 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Properties;
-use App\Models\Tenants;
-
-
 
 class Lease extends Model
 {
     protected $fillable = [
-        'id',
-        'property_id',
         'tenant_id',
+        'property_id',
         'start_date',
         'end_date',
-        'rent_amount',
+        'monthly_rent',
         'status',
     ];
 
-    public function property()
-    {
-        return $this->belongsTo(Properties::class);
-    }
-
     public function tenant()
     {
-        return $this->belongsTo(Tenants::class);
+        return $this->belongsTo(Tenant::class);
+    }
+
+    public function property()
+    {
+        return $this->belongsTo(Property::class);
     }
 }
