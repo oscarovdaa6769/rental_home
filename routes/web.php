@@ -1,4 +1,4 @@
-<?php
+    <?php
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -9,8 +9,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RentsController;
 use App\Http\Controllers\TenantsController;
 use App\Http\Controllers\PropertiesController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\LeasesController;
+
+use App\Http\Controllers\TenantController;
+
+
+use App\Http\Controllers\LeaseController;
+
+Route::get('/lease', [LeaseController::class, 'index']);
+
 Route::get('/', function () {
     return view('dashboard');
 });
@@ -57,9 +64,8 @@ Route::get('/contact', [RentController::class, 'index']);
 Route::get('/property', function () {
     return view('property');
 });
-Route::get('/tenant', function () {
-    return view('tenant');
-});
+
+
 Route::get('/maintenance', function () {
     return view('maintenance');
 });
@@ -71,13 +77,18 @@ Route::get('/payment', function () {
 });
 
 
+Route::resource('tenants', TenantController::class);
 
 
 
+Route::get('/tenant', [TenantController::class, 'index'])->name('tenants.index');
+Route::post('/tenant', [TenantController::class, 'store']);
+Route::delete('/tenant/{tenant}', [TenantController::class, 'destroy']);
 
 
-
+Route::resource('leases', LeaseController::class)->only(['index', 'store', 'update', 'destroy']);
 
 
 Route::get('/signup', [SignupController::class, 'showform']);
 Route::post('/signup', [SignupController::class, 'store']);
+

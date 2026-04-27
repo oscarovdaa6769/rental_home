@@ -10,16 +10,7 @@ class Tenant extends Model
         'name',
         'email',
         'phone',
-        'address',
+        'monthly_rent',
+        'status',
     ];
-
-    public function leases()
-    {
-        return $this->hasMany(Lease::class);
-    }
-
-    public function maintenances()
-    {
-        return $this->hasMany(Maintenance::class);
-    }
 }

@@ -6,26 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
+        Schema::dropIfExists('leases');
         Schema::create('leases', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('property_id');
-            $table->unsignedBigInteger('tenant_id');
+            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
+            $table->string('property_name');
+            $table->string('unit')->nullable();
             $table->date('start_date');
             $table->date('end_date');
             $table->decimal('monthly_rent', 10, 2);
-            $table->string('status')->default('active');
+            $table->decimal('deposit', 10, 2)->default(0);
+            $table->enum('status', ['active', 'pending', 'expired', 'terminated'])->default('pending');
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('leases');

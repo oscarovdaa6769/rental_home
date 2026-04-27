@@ -13,7 +13,12 @@ class Tenants extends Model
         'email',
         'national_id',
     ];
-
+    protected $casts = [
+        'lease_start'  => 'date',
+        'lease_end'    => 'date',
+        'monthly_rent' => 'decimal:2',
+        'deposit'      => 'decimal:2',
+    ];
     public function leases()
     {
         return $this->hasMany(Lease::class);
