@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RentsController;
 use App\Http\Controllers\TenantsController;
 use App\Http\Controllers\PropertiesController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\LeasesController;
+
 Route::get('/', function () {
     return view('dashboard');
 });
