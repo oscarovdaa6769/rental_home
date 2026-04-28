@@ -40,7 +40,7 @@ class LoginController
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/')->with('success', 'Logged out successfully!');
+        return redirect('/login')->with('success', 'Logged out successfully!');
     }
 
 

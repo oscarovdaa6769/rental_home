@@ -12,15 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('leases', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('property_id');
-            $table->unsignedBigInteger('tenant_id');
-            $table->date('start_date');
-            $table->date('end_date');
-            $table->decimal('monthly_rent', 10, 2);
-            $table->string('status')->default('active');
-            $table->timestamps();
-        });
+    $table->id();
+    $table->foreignId('tenant_id')->constrained();
+    $table->foreignId('property_id')->constrained();
+    $table->date('start_date');
+    $table->date('end_date');
+    $table->integer('duration'); // months
+    $table->decimal('monthly_rent', 10, 2);
+    $table->string('status')->default('active');
+    $table->timestamps();
+});
     }
 
     /**

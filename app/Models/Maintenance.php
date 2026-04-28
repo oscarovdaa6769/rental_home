@@ -8,11 +8,11 @@ class Maintenance extends Model
 {
     protected $fillable = [
         'property_id',
-        'tenant_id',
+        'title',
         'description',
+        'priority',
+        'cost',
         'status',
-        'requested_at',
-        'completed_at',
     ];
 
     public function property()

@@ -8,10 +8,10 @@ class Property extends Model
 {
     protected $fillable = [
         'name',
-        'location',
+        'type',
+        'address',
+        'price',
         'description',
-        'monthly_rent',
-        'size',
         'status',
     ];
 
@@ -23,5 +23,9 @@ class Property extends Model
     public function maintenances()
     {
         return $this->hasMany(Maintenance::class);
+    }
+    public function tenants()
+    {
+        return $this->hasMany(Tenant::class);
     }
 }

@@ -14,16 +14,14 @@ return new class extends Migration
         Schema::create('maintenances', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('property_id');
-            $table->unsignedBigInteger('tenant_id');
-            $table->string('description');
-            $table->string('status')->default('pending');
-            $table->timestamp('requested_at')->nullable();
-            $table->timestamp('completed_at')->nullable();
+            $table->string('title');
+            $table->text('description');
+            $table->enum('priority', ['low', 'medium', 'high']);
+            $table->decimal('cost', 10, 2);
+            $table->enum('status', ['pending', 'in_progress', 'completed']);
             $table->timestamps();
-
             // add foreign key constraints
             $table->foreign('property_id')->references('id')->on('properties')->onDelete('cascade');
-            $table->foreign('tenant_id')->references('id')->on('tenants')->onDelete('cascade');
         });
     }
 

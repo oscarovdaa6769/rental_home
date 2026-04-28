@@ -2,14 +2,14 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\LeaseController;
+use App\Http\Controllers\MaintenanceController;
+use App\Http\Controllers\PropertyController;
 use App\Http\Controllers\RentController;
 use App\Http\Controllers\SignupController;
+use App\Http\Controllers\TenantController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('dashboard');
-});
 
 Route::get('/contact', function () {
     return view('contact');
@@ -35,8 +35,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-    // Home page (after login)
-    Route::get('/home', function () {
+    Route::get('/', function () {
         return view('home');
     })->name('home');
 });
@@ -50,18 +49,18 @@ Route::post('/make-admin/{id}', [UserController::class, 'makeAdmin']);
 
 Route::get('/contact', [RentController::class, 'index']);
 
-Route::get('/property', function () {
-    return view('property');
-});
-Route::get('/tenant', function () {
-    return view('tenant');
-});
-Route::get('/maintenance', function () {
-    return view('maintenance');
-});
-Route::get('/lease', function () {
-    return view('lease');
-});
+Route::get('/properties', [PropertyController::class, 'index']);
+Route::post('/properties', [PropertyController::class, 'store']);
+
+Route::get('/tenant', [TenantController::class, 'index']);
+Route::post('/tenant', [TenantController::class, 'store']);
+
+Route::get('/maintenance', [MaintenanceController::class, 'index']);
+Route::post('/maintenance', [MaintenanceController::class, 'store']);
+
+Route::get('/lease', [LeaseController::class, 'index']);
+Route::post('/lease', [LeaseController::class, 'store']);
+
 Route::get('/payment', function () {
     return view('payment');
 });
